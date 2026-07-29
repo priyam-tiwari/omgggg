@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate IQ Test</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#667eea,#764ba2);
+overflow:hidden;
+}
+
+.card{
+width:90%;
+max-width:420px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+padding:25px;
+border-radius:20px;
+text-align:center;
+color:white;
+box-shadow:0 0 25px rgba(0,0,0,.3);
+}
+
+h1{
+margin-bottom:20px;
+}
+
+.question{
+font-size:22px;
+margin-bottom:20px;
+}
+
+button{
+width:100%;
+padding:14px;
+margin:8px 0;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+background:white;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+.progress{
+height:10px;
+background:#ffffff55;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#00ff88;
+transition:.4s;
+}
+
+.hidden{
+display:none;
+}
+
+.loader{
+width:100%;
+height:20px;
+background:#ffffff33;
+border-radius:20px;
+margin-top:20px;
+overflow:hidden;
+}
+
+.load{
+height:100%;
+width:0%;
+background:#00ff88;
+}
+
+.result h2{
+font-size:34px;
+margin:15px 0;
+}
+
+.result p{
+font-size:24px;
+margin:12px;
+}
+
+.small{
+font-size:18px;
+opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="quiz">
+
+<h1>🧠 Ultimate IQ Test</h1>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="question" id="question"></div>
+
+<div id="answers"></div>
+
+</div>
+
+<div id="loading" class="hidden">
+
+<h2>🤖 Analyzing Brain Power...</h2>
+
+<div class="loader">
+<div class="load" id="load"></div>
+</div>
+
+<p id="percent">0%</p>
+
+</div>
+
+<div id="result" class="hidden result">
+
+<h2>🎉 Test Completed!</h2>
+
+<p>IQ Score</p>
+
+<h1 style="font-size:60px;color:yellow;">-100</h1>
+
+<p style="font-size:36px;">🤪 TOO DUMB</p>
+
+<p style="font-size:30px;">Still Naturi ❤️😂</p>
+
+<p class="small">Better luck next time 😆</p>
+
+<button onclick="location.reload()">Retake Test</button>
+
+</div>
+
+</div>
+
+<script>
+
+const quiz=[
+{
+q:"2 + 2 = ?",
+a:["4","22","Fish","Potato"]
+},
+{
+q:"How many days are in a week?",
+a:["7","10","15","100"]
+},
+{
+q:"Which is a fruit?",
+a:["Apple","Chair","Fan","Bottle"]
+},
+{
+q:"Sun rises from?",
+a:["East","West","North","Inside fridge"]
+},
+{
+q:"Which animal barks?",
+a:["Dog","Fish","Laptop","Pillow"]
+}
+];
+
+let current=0;
+
+function showQuestion(){
+
+document.getElementById("question").innerHTML=quiz[current].q;
+
+let html="";
+
+quiz[current].a.forEach(ans=>{
+
+html+=`<button onclick="next()">${ans}</button>`;
+
+});
+
+document.getElementById("answers").innerHTML=html;
+
+document.getElementById("bar").style.width=((current)/quiz.length*100)+"%";
+
+}
+
+function next(){
+
+current++;
+
+if(current<quiz.length){
+
+showQuestion();
+
+}else{
+
+document.getElementById("bar").style.width="100%";
+
+document.getElementById("quiz").classList.add("hidden");
+
+document.getElementById("loading").classList.remove("hidden");
+
+fakeLoading();
+
+}
+
+}
+
+function fakeLoading(){
+
+let p=0;
+
+let interval=setInterval(()=>{
+
+p++;
+
+document.getElementById("load").style.width=p+"%";
+
+document.getElementById("percent").innerHTML=p+"%";
+
+if(p>=100){
+
+clearInterval(interval);
+
+document.getElementById("loading").classList.add("hidden");
+
+document.getElementById("result").classList.remove("hidden");
+
+}
+
+},40);
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
